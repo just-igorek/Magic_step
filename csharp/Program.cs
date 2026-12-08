@@ -20,7 +20,9 @@ internal static class Program
         var light = new Damage(8);
         var heavy = new Damage(15);
         var combined = light + heavy;
+        combined += new Damage(2);
         var critical = combined * 2;
+        critical *= 2;
         Console.WriteLine($"Damage: {combined}; critical: {critical}");
         Console.WriteLine($"Comparison: {light < heavy}; equality: {light == new Damage(8)}");
         Console.WriteLine($"Hash code: {light.GetHashCode()}");
