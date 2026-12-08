@@ -20,10 +20,41 @@ C++-версия проекта. Заголовки находятся в `inclu
 
 ## Сборка и запуск
 
-Нужен GCC или Clang с поддержкой C++20. Из корня репозитория:
+Нужен компилятор с поддержкой C++20.
+
+### Windows (MinGW-w64 / g++), PowerShell
+
+Из корня репозитория:
+
+```powershell
+g++ -std=c++20 -Wall -Wextra -pedantic -Iinclude main.cpp src/battle/archer.cpp src/battle/battlefield.cpp src/battle/cell.cpp src/battle/healer.cpp src/battle/mage.cpp src/battle/unit.cpp src/battle/warrior.cpp -o battle.exe
+./battle.exe
+```
+
+### Linux / macOS (GCC или Clang)
 
 ```bash
 mkdir -p build
 g++ -std=c++20 -Wall -Wextra -pedantic -Iinclude main.cpp src/battle/*.cpp -o build/battle
 ./build/battle
 ```
+
+### VS Code IntelliSense
+
+Если редактор подчёркивает `std::derived_from`, `std::integral`, `<=>`, `<` или `==` в `Damage`, проверьте, что стандарт языка для C++ установлен в **C++20**. В локальном файле `.vscode/c_cpp_properties.json` укажите:
+
+```json
+{
+  "configurations": [
+    {
+      "name": "Win32",
+      "includePath": ["${workspaceFolder}/**"],
+      "cppStandard": "c++20",
+      "cStandard": "c17"
+    }
+  ],
+  "version": 4
+}
+```
+
+После изменения выполните команду **C/C++: Reset IntelliSense Database** через палитру команд VS Code.
