@@ -13,7 +13,8 @@ public sealed class CombatRoster<T> where T : ICombatant
         _members.Add(combatant);
     }
 
-    public void Sort() => _members.Sort();
+    public void Sort()
+        => _members.Sort((left, right) => left.CompareTo(right));
 
     public IReadOnlyList<T> Members => _members;
 }
