@@ -1,22 +1,25 @@
 # Magic Step — лабораторная работа на C++20
 
-C++-версия проекта. Заголовки находятся в `include/battle/`, реализации — в `src/battle/`, точка входа — `main.cpp`.
+Игровой проект с боевыми классами. Заголовки находятся в `include/battle/`, реализации — в `src/battle/`, демонстрация ЛР 7 — в `main.cpp`.
 
 ## Основные сущности
 
-- `BaseUnit` — абстрактная базовая боевая единица.
-- `Warrior`, `Archer`, `Mage`, `Healer` — игровые классы юнитов.
-- `ICombatant`, `IAbilityStrategy` — интерфейсы в отдельных именных заголовках.
-- `Damage` — тип-значение для величины урона с перегруженными операторами.
-- `CombatRoster<T>` — шаблонный список бойцов, ограниченный концептом `std::derived_from<ICombatant>`.
-- `Cell`, `Battlefield`, `UnitProfile` — остальные игровые сущности предыдущих работ.
+- `BaseUnit` — абстрактный базовый класс боевой единицы.
+- `Warrior`, `Archer`, `Mage`, `Healer` — производные игровые классы.
+- `Damage` — тип-значение величины урона.
+- `UnitCollection` — коллекция, владеющая юнитами через `std::unique_ptr<BaseUnit>`.
+- `FineCalculator` — объект, хранящий заменяемую политику расчёта в `std::function`.
 
-## Лабораторная работа 6
+## Лабораторная работа 7
 
-- Перегрузка `BaseUnit::TakeDamage` для `int` и `Damage`.
-- Для `Damage` перегружены сравнение (`==`, `<=>`), арифметика (`+`, `-`, `*`), составные операции (`+=`, `*=`) и вывод через `operator<<`.
-- `ScaleDamage` — шаблонная функция с ограничением `std::integral`.
-- `CombatRoster<T>` — шаблонный класс с ограничением `std::derived_from<ICombatant>`.
+- Контейнеры: `std::array`, `std::vector`, `std::list`, `std::map`, `std::span`.
+- Полиморфное хранение производных классов в `std::vector<std::unique_ptr<BaseUnit>>`.
+- Алгоритмы `min_element`, `max_element`, `find`, `find_if`, `copy`, `copy_if`, `erase_if`, `sort`, `transform`, `any_of`.
+- Ленивые представления `std::views::filter` и `std::views::transform`.
+- `std::variant` и `std::visit` для физических атак, заклинаний и лечения.
+- Лямбды с захватом по значению, по ссылке и `[this]`.
+- `std::function` для сменяемой политики расчёта штрафа.
+- Обобщённая лямбда для обхода контейнеров разных типов.
 
 ## Сборка и запуск
 
@@ -39,22 +42,4 @@ g++ -std=c++20 -Wall -Wextra -pedantic -Iinclude main.cpp src/battle/*.cpp -o bu
 ./build/battle
 ```
 
-### VS Code IntelliSense
-
-Если редактор подчёркивает `std::derived_from`, `std::integral`, `<=>`, `<` или `==` в `Damage`, проверьте, что стандарт языка для C++ установлен в **C++20**. В локальном файле `.vscode/c_cpp_properties.json` укажите:
-
-```json
-{
-  "configurations": [
-    {
-      "name": "Win32",
-      "includePath": ["${workspaceFolder}/**"],
-      "cppStandard": "c++20",
-      "cStandard": "c17"
-    }
-  ],
-  "version": 4
-}
-```
-
-После изменения выполните команду **C/C++: Reset IntelliSense Database** через палитру команд VS Code.
+В реализации ЛР 7 используются `std::views`, поэтому необходима полноценная поддержка C++20 ranges.
