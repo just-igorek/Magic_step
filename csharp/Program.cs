@@ -41,7 +41,7 @@ internal static class Program
 
         // Массив фиксированного размера и Span как невладеющее окно.
         int[] initiative = [8, 12, 5, 10];
-        Span<int> initiativeWindow = initiative.AsSpan(0, 3);
+        Span<int> initiativeWindow = initiative.AsSpan();
         Console.WriteLine($"Initiative total: {initiativeWindow.ToArray().Sum()}");
 
         // List<BaseUnit> хранит экземпляры разных производных классов.
@@ -128,7 +128,11 @@ internal static class Program
         PrintAll(new List<int> { 10, 20, 30 });
         PrintAll(new LinkedList<string>(new[] { "tank", "ranged", "support" }));
 
-        var registry = new UnitRegistry(units);
+        var registry = new UnitRegistry(new BaseUnit[]
+        {
+            new Warrior(10, "Guardian", 100, 0, 0),
+            new Mage(11, "Wizard", 60, 1, 0)
+        });
         Console.WriteLine($"Wounded units (<80 HP): {registry.CountBelow(80)}");
     }
 }
