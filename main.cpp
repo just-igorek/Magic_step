@@ -1,4 +1,5 @@
 #include "battle/archer.hpp"
+#include "battle/damage.hpp"
 #include "battle/healer.hpp"
 #include "battle/mage.hpp"
 #include "battle/warrior.hpp"
