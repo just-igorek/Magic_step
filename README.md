@@ -1,31 +1,60 @@
-# Лабораторные работы — C++17
+# Magic Step — лабораторная работа на C++20
 
-Этот README относится только к C++-версии проекта. Заголовки находятся в `include/battle/`, реализации — в `src/battle/`, точка входа — `main.cpp`.
+C++-версия проекта. Заголовки находятся в `include/battle/`, реализации — в `src/battle/`, точка входа — `main.cpp`.
 
-## Структура проекта
-- `BaseUnit` — абстрактный базовый класс боевой единицы.
-- `Warrior`, `Archer`, `Mage`, `Healer` — конкретные юниты.
-- `Cell`, `Battlefield` — клетка и игровое поле.
-- `UnitProfile` — профиль юнита для демонстрации копирования.
+## Основные сущности
 
-## Лабораторная работа 5
-Функциональность ЛР 5 должна находиться в существующих файлах; отдельные файлы `lab05` не используются.
+- `BaseUnit` — абстрактная базовая боевая единица.
+- `Warrior`, `Archer`, `Mage`, `Healer` — игровые классы юнитов.
+- `ICombatant`, `IAbilityStrategy` — интерфейсы в отдельных именных заголовках.
+- `Damage` — тип-значение для величины урона с перегруженными операторами.
+- `CombatRoster<T>` — шаблонный список бойцов, ограниченный концептом `std::derived_from<ICombatant>`.
+- `Cell`, `Battlefield`, `UnitProfile` — остальные игровые сущности предыдущих работ.
 
-- `ICombatant` — абстрактный интерфейс без полей и с виртуальным деструктором.
-- `Warrior` и `Healer` реализуют интерфейс и наследуются от `BaseUnit` (множественное наследование).
-- Невиртуальный метод и скрытие имени показывают раннее связывание; виртуальный `Attack()` — позднее.
-- `dynamic_cast` демонстрирует проверку динамического типа.
-- `IAbilityStrategy`, две стратегии и `std::unique_ptr` демонстрируют смену поведения.
-- Пользовательское исключение обрабатывает реальное нарушение правила; конкретный тип перехватывается до `std::exception`.
-- Сортировка бойцов выполняется через интерфейс.
+## Лабораторная работа 6
 
-Примеры предыдущей лабораторной (полиморфизм, виртуальный деструктор, копирование, строки, `this`, статические члены и игровое поле) должны оставаться в `main.cpp`.
+- Перегрузка `BaseUnit::TakeDamage` для `int` и `Damage`.
+- Для `Damage` перегружены сравнение (`==`, `<=>`), арифметика (`+`, `-`, `*`), составные операции (`+=`, `*=`) и вывод через `operator<<`.
+- `ScaleDamage` — шаблонная функция с ограничением `std::integral`.
+- `CombatRoster<T>` — шаблонный класс с ограничением `std::derived_from<ICombatant>`.
 
 ## Сборка и запуск
-Нужен GCC или Clang с поддержкой C++17. Из корня репозитория:
+
+Нужен компилятор с поддержкой C++20.
+
+### Windows (MinGW-w64 / g++), PowerShell
+
+Из корня репозитория:
+
+```powershell
+g++ -std=c++20 -Wall -Wextra -pedantic -Iinclude main.cpp src/battle/archer.cpp src/battle/battlefield.cpp src/battle/cell.cpp src/battle/healer.cpp src/battle/mage.cpp src/battle/unit.cpp src/battle/warrior.cpp -o battle.exe
+./battle.exe
+```
+
+### Linux / macOS (GCC или Clang)
 
 ```bash
 mkdir -p build
-g++ -std=c++17 -Wall -Wextra -pedantic -Iinclude main.cpp src/battle/*.cpp -o build/battle
+g++ -std=c++20 -Wall -Wextra -pedantic -Iinclude main.cpp src/battle/*.cpp -o build/battle
 ./build/battle
 ```
+
+### VS Code IntelliSense
+
+Если редактор подчёркивает `std::derived_from`, `std::integral`, `<=>`, `<` или `==` в `Damage`, проверьте, что стандарт языка для C++ установлен в **C++20**. В локальном файле `.vscode/c_cpp_properties.json` укажите:
+
+```json
+{
+  "configurations": [
+    {
+      "name": "Win32",
+      "includePath": ["${workspaceFolder}/**"],
+      "cppStandard": "c++20",
+      "cStandard": "c17"
+    }
+  ],
+  "version": 4
+}
+```
+
+После изменения выполните команду **C/C++: Reset IntelliSense Database** через палитру команд VS Code.

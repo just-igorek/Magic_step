@@ -1,89 +1,53 @@
+#include "battle/combat_roster.hpp"
+#include "battle/damage.hpp"
 #include "battle/healer.hpp"
 #include "battle/warrior.hpp"
 
-#include <algorithm>
-#include <exception>
 #include <iostream>
-#include <memory>
-#include <vector>
 
 using namespace battle;
 
 int main()
 {
-    std::cout << "===== LAB 05 =====\n";
+    std::cout << "===== LAB 06: C++20 =====\n";
 
     Warrior warrior(20, "Sentinel", 100, 0, 0);
     Healer healer(21, "Medic", 80, 1, 0);
 
-    // Раннее связывание: невиртуальный метод выбирается на основе типа ссылки.
-    BaseUnit& base = warrior;
+    // Перегрузка методов: целое число и тип-значение Damage.
+    warrior.TakeDamage(5);
+    warrior.TakeDamage(Damage{12});
 
-    std::cout << "Early binding: "
-              << base.BindingLabel() << " / "
-              << warrior.BindingLabel() << '\n';
+    // Перегруженные операторы сравнения и арифметики.
+    Damage light{8};
+    Damage heavy{15};
+    Damage combined = light + heavy;
+    combined += Damage{2};
+    Damage critical = combined * 2;
+    critical *= 2;
 
-    // Позднее связывание: виртуальный метод выбирается в зависимости от фактического типа объекта.
-    std::cout << "Late binding: " << base.Attack() << '\n';
+    std::cout << "Damage: " << combined
+              << ", critical: " << critical << '\n';
+    std::cout << "Comparison: " << std::boolalpha
+              << (light < heavy) << ", equal: " << (light == Damage{8})
+              << ", three-way: " << (light <=> heavy < 0) << '\n';
 
-    // Полиморфизм на основе интерфейсов.
-    ICombatant& actor = healer;
+    // Ограниченная шаблонная функция.
+    std::cout << "Scaled damage: " << ScaleDamage(10, 3) << '\n';
 
-    std::cout << "Interface dispatch: "
-              << actor.CombatAction() << '\n';
+    // Шаблонный класс принимает только реализации ICombatant.
+    CombatRoster<ICombatant> roster;
+    roster.Add(warrior);
+    roster.Add(healer);
+    roster.Sort();
 
-    actor.Support(warrior);
+    std::cout << "Combat roster (" << roster.Size() << "):\n";
+    for (const ICombatant* member : roster.Members())
+        std::cout << " - " << member->CombatAction() << '\n';
 
-    // Сортировка объектов через интерфейс.
-    std::vector<const ICombatant*> combatants{&warrior, &healer};
+    std::cout << "Healer HP before support: " << healer.GetHealth() << '\n';
+    healer.Support(warrior);
+    std::cout << "Warrior HP after support: " << warrior.GetHealth() << '\n';
 
-    std::sort(
-        combatants.begin(),
-        combatants.end(),
-        [](const ICombatant* first, const ICombatant* second)
-        {
-            return first->CompareCombatants(*second) < 0;
-        });
-
-    std::cout << "Sorted combatants: ";
-
-    for (const ICombatant* combatant : combatants)
-    {
-        std::cout << combatant->CombatAction() << '\n';
-    }
-
-    // Идентификация типа во время выполнения и безопасное приведение к производному типу.
-    BaseUnit& inspected = healer;
-
-    if (auto* typed = dynamic_cast<Healer*>(&inspected))
-    {
-        std::cout << "dynamic_cast: " << typed->GetName() << '\n';
-    }
-
-    // изменение функциональности во время выполнения программы.
-    std::unique_ptr<IAbilityStrategy> strategy =
-        std::make_unique<PoisonStrategy>();
-
-    std::cout << strategy->Apply(warrior, healer) << '\n';
-
-    strategy = std::make_unique<RegenerationStrategy>();
-
-    std::cout << strategy->Apply(healer, warrior) << '\n';
-
-    // Пользовательское исключение и обработка исключений.
-    healer.TakeDamage(healer.GetMaxHealth());
-
-    try
-    {
-        strategy->Apply(healer, warrior);
-    }
-    catch (const InvalidCombatAction& error)
-    {
-        std::cout << "Specific catch: " << error.what() << '\n';
-    }
-    catch (const std::exception& error)
-    {
-        std::cout << "General catch: " << error.what() << '\n';
-    }
     return 0;
 }

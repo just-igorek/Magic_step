@@ -1,4 +1,5 @@
 #include "battle/unit.hpp"
+#include "battle/damage.hpp"
 
 #include <algorithm>
 #include <iostream>
@@ -8,8 +9,7 @@ namespace battle
 {
 std::size_t BaseUnit::s_aliveObjects = 0;
 
-BaseUnit::BaseUnit()
-    : m_profile(std::make_shared<UnitProfile>())
+BaseUnit::BaseUnit() : m_profile(std::make_shared<UnitProfile>())
 {
     ++s_aliveObjects;
     std::cout << "[BaseUnit] default constructor\n";
@@ -18,13 +18,9 @@ BaseUnit::BaseUnit()
 BaseUnit::BaseUnit(IdType id, std::string_view name, std::int32_t maxHealth,
                    std::int32_t x, std::int32_t y, std::string specialization,
                    std::string description)
-    : m_id(id),
-      m_name(name.empty() ? "noname" : name),
-      m_health(std::max(0, maxHealth)),
-      m_maxHealth(std::max(0, maxHealth)),
-      m_x(x),
-      m_y(y),
-      m_isAlive(maxHealth > 0),
+    : m_id(id), m_name(name.empty() ? "noname" : name),
+      m_health(std::max(0, maxHealth)), m_maxHealth(std::max(0, maxHealth)),
+      m_x(x), m_y(y), m_isAlive(maxHealth > 0),
       m_profile(std::make_shared<UnitProfile>(
           UnitProfile{std::move(specialization), std::move(description)}))
 {
@@ -56,14 +52,9 @@ BaseUnit& BaseUnit::operator=(const BaseUnit& other)
 {
     if (this != &other)
     {
-        m_id = other.m_id;
-        m_name = other.m_name;
-        m_health = other.m_health;
-        m_maxHealth = other.m_maxHealth;
-        m_x = other.m_x;
-        m_y = other.m_y;
-        m_isAlive = other.m_isAlive;
-        m_profile = other.m_profile; // Поверхностное копирование вложенного объекта.
+        m_id = other.m_id; m_name = other.m_name; m_health = other.m_health;
+        m_maxHealth = other.m_maxHealth; m_x = other.m_x; m_y = other.m_y;
+        m_isAlive = other.m_isAlive; m_profile = other.m_profile;
     }
     return *this;
 }
@@ -72,15 +63,10 @@ BaseUnit& BaseUnit::operator=(BaseUnit&& other) noexcept
 {
     if (this != &other)
     {
-        m_id = other.m_id;
-        m_name = std::move(other.m_name);
-        m_health = other.m_health;
-        m_maxHealth = other.m_maxHealth;
-        m_x = other.m_x;
-        m_y = other.m_y;
-        m_isAlive = other.m_isAlive;
-        m_profile = std::move(other.m_profile);
-        other.m_isAlive = false;
+        m_id = other.m_id; m_name = std::move(other.m_name);
+        m_health = other.m_health; m_maxHealth = other.m_maxHealth;
+        m_x = other.m_x; m_y = other.m_y; m_isAlive = other.m_isAlive;
+        m_profile = std::move(other.m_profile); other.m_isAlive = false;
     }
     return *this;
 }
@@ -105,6 +91,11 @@ void BaseUnit::TakeDamage(std::int32_t amount)
     if (m_health == 0) m_isAlive = false;
 }
 
+void BaseUnit::TakeDamage(Damage amount)
+{
+    TakeDamage(amount.Amount());
+}
+
 void BaseUnit::Heal(std::int32_t amount)
 {
     if (amount > 0 && m_isAlive)
@@ -119,12 +110,11 @@ void BaseUnit::MoveTo(std::int32_t newX, std::int32_t newY)
 BaseUnit& BaseUnit::SetName(std::string name)
 {
     if (!name.empty()) m_name = std::move(name);
-    return *this; // Возврат текущего объекта.
+    return *this;
 }
 
 void BaseUnit::ChangeSpecialization(std::string specialization)
 {
-    // Обычная копия делит профиль: изменение видно и через оригинал.
     m_profile->specialization = std::move(specialization);
 }
 
