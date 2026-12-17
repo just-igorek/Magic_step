@@ -1,7 +1,10 @@
 #include "battle/archer.hpp"
+#include "battle/combat_action.hpp"
 #include "battle/damage.hpp"
+#include "battle/fine_calculator.hpp"
 #include "battle/healer.hpp"
 #include "battle/mage.hpp"
+#include "battle/unit_collection.hpp"
 #include "battle/warrior.hpp"
 
 #include <algorithm>
@@ -16,67 +19,9 @@
 #include <ranges>
 #include <span>
 #include <string>
-#include <variant>
 #include <vector>
 
 using namespace battle;
-
-namespace
-{
-struct PhysicalAction { Damage damage; };
-struct SpellAction { Damage damage; std::string element; };
-struct HealingAction { int points; };
-using CombatAction = std::variant<PhysicalAction, SpellAction, HealingAction>;
-
-template <typename... Visitors>
-struct Overloaded : Visitors...
-{
-    using Visitors::operator()...;
-};
-template <typename... Visitors>
-Overloaded(Visitors...) -> Overloaded<Visitors...>;
-
-class FineCalculator
-{
-public:
-    explicit FineCalculator(std::function<int(int)> policy)
-        : m_policy(std::move(policy)) {}
-
-    void SetPolicy(std::function<int(int)> policy)
-    {
-        m_policy = std::move(policy);
-    }
-
-    [[nodiscard]] int Calculate(int days) const
-    {
-        return m_policy ? m_policy(days) : 0;
-    }
-
-private:
-    std::function<int(int)> m_policy;
-};
-
-class UnitCollection
-{
-public:
-    void Add(std::unique_ptr<BaseUnit> unit)
-    {
-        m_units.push_back(std::move(unit));
-    }
-
-    [[nodiscard]] std::size_t CountWounded(int threshold) const
-    {
-        return static_cast<std::size_t>(std::ranges::count_if(
-            m_units, [this, threshold](const auto& unit)
-            {
-                return unit->GetHealth() < threshold;
-            }));
-    }
-
-private:
-    std::vector<std::unique_ptr<BaseUnit>> m_units;
-};
-}
 
 int main()
 {
