@@ -84,10 +84,10 @@ internal static class Program
         healthLimit = 90;
         Console.WriteLine($"Captured variable after change: {units.Count(belowLimit)}");
 
-        var fines = new FineCalculator(days => days * 10);
-        Console.WriteLine($"Standard fine: {fines.Calculate(4)}");
-        fines.Policy = days => Math.Min(days * 5, 50);
-        Console.WriteLine($"Reduced fine: {fines.Calculate(12)}");
+        var rewards = new RewardCalculator(defeatedEnemies => defeatedEnemies * 10);
+        Console.WriteLine($"Standard reward: {rewards.Calculate(4)} gold");
+        rewards.Policy = defeatedEnemies => defeatedEnemies * 15;
+        Console.WriteLine($"Elite reward: {rewards.Calculate(4)} gold");
 
         PrintAll(new List<int> { 10, 20, 30 });
         PrintAll(new LinkedList<string>(new[] { "tank", "ranged", "support" }));
