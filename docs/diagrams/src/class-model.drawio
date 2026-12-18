@@ -1,0 +1,707 @@
+<mxfile host="app.diagrams.net" compressed="false">
+<diagram name="Бой, поле, отряды" id="battle">
+<mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+<mxCell id="c2" value="Battle" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="420" y="30" width="458" height="231" as="geometry"/>
+</mxCell>
+<mxCell id="c3" value="- m_round : int = 0" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c2">
+<mxGeometry x="0" y="30" width="458" height="23" as="geometry"/>
+</mxCell>
+<mxCell id="c4" value="" style="line;html=1;strokeWidth=1;" vertex="1" parent="c2">
+<mxGeometry x="0" y="49" width="458" height="8" as="geometry"/>
+</mxCell>
+<mxCell id="c5" value="+ Deploy(squad : Squad, unit : BaseUnit, x : int, y : int) : bool&lt;br&gt;+ PlayRound() : void&lt;br&gt;+ Move(unit : BaseUnit, x : int, y : int) : void&lt;br&gt;+ Attack(unit : BaseUnit, target : BaseUnit) : std::string&lt;br&gt;+ UseAbility(unit : BaseUnit, index : size_t, target : BaseUnit) : std::string&lt;br&gt;+ Skip(unit : BaseUnit) : void&lt;br&gt;+ Opponent(squad : Squad) : Squad {query}&lt;br&gt;+ IsFinished() : bool {query}&lt;br&gt;+ Winner() : Squad [0..1] {query}&lt;br&gt;+ Summary() : std::string {query}" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c2">
+<mxGeometry x="0" y="55" width="458" height="176" as="geometry"/>
+</mxCell>
+<mxCell id="c6" value="Battlefield" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="30" y="400" width="308" height="180" as="geometry"/>
+</mxCell>
+<mxCell id="c7" value="- m_width : int {readOnly}&lt;br&gt;- m_height : int {readOnly}" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c6">
+<mxGeometry x="0" y="30" width="308" height="40" as="geometry"/>
+</mxCell>
+<mxCell id="c8" value="" style="line;html=1;strokeWidth=1;" vertex="1" parent="c6">
+<mxGeometry x="0" y="66" width="308" height="8" as="geometry"/>
+</mxCell>
+<mxCell id="c9" value="+ IsValidPosition(x : int, y : int) : bool {query}&lt;br&gt;+ IsFree(x : int, y : int) : bool {query}&lt;br&gt;+ PlaceUnit(unit : BaseUnit, x : int, y : int) : bool&lt;br&gt;+ MoveUnit(unit : BaseUnit, x : int, y : int) : bool&lt;br&gt;+ RemoveUnit(x : int, y : int) : void&lt;br&gt;+ Print() : void {query}" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c6">
+<mxGeometry x="0" y="72" width="308" height="108" as="geometry"/>
+</mxCell>
+<mxCell id="c10" value="Squad" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="480" y="400" width="344" height="138" as="geometry"/>
+</mxCell>
+<mxCell id="c11" value="+ Add(unit : BaseUnit) : bool&lt;br&gt;+ Contains(unit : BaseUnit) : bool {query}&lt;br&gt;+ IsComplete() : bool {query}&lt;br&gt;+ IsDefeated() : bool {query}&lt;br&gt;+ NearestTo(unit : BaseUnit) : BaseUnit [0..1] {query}&lt;br&gt;+ StartRound() : void" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c10">
+<mxGeometry x="0" y="30" width="344" height="108" as="geometry"/>
+</mxCell>
+<mxCell id="c12" value="&lt;i&gt;Player&lt;/i&gt;" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="940" y="400" width="241" height="70" as="geometry"/>
+</mxCell>
+<mxCell id="c13" value="&lt;i&gt;+ DeploySquad(battle : Battle) : void&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ TakeTurn(battle : Battle) : void&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c12">
+<mxGeometry x="0" y="30" width="241" height="40" as="geometry"/>
+</mxCell>
+<mxCell id="c14" value="Cell" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="80" y="720" width="211" height="146" as="geometry"/>
+</mxCell>
+<mxCell id="c15" value="# m_x : int&lt;br&gt;# m_y : int" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c14">
+<mxGeometry x="0" y="30" width="211" height="40" as="geometry"/>
+</mxCell>
+<mxCell id="c16" value="" style="line;html=1;strokeWidth=1;" vertex="1" parent="c14">
+<mxGeometry x="0" y="66" width="211" height="8" as="geometry"/>
+</mxCell>
+<mxCell id="c17" value="+ SetUnit(unit : BaseUnit) : bool&lt;br&gt;+ RemoveUnit() : void&lt;br&gt;+ IsEmpty() : bool {query}&lt;br&gt;+ Print() : void {query}" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c14">
+<mxGeometry x="0" y="72" width="211" height="74" as="geometry"/>
+</mxCell>
+<mxCell id="c18" value="&lt;i&gt;BaseUnit&lt;/i&gt;" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="511" y="765" width="180" height="28" as="geometry"/>
+</mxCell>
+<mxCell id="c19" value="HumanPlayer" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="850" y="720" width="241" height="70" as="geometry"/>
+</mxCell>
+<mxCell id="c20" value="+ DeploySquad(battle : Battle) : void&lt;br&gt;+ TakeTurn(battle : Battle) : void" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c19">
+<mxGeometry x="0" y="30" width="241" height="40" as="geometry"/>
+</mxCell>
+<mxCell id="c21" value="ComputerPlayer" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="1140" y="720" width="241" height="70" as="geometry"/>
+</mxCell>
+<mxCell id="c22" value="+ DeploySquad(battle : Battle) : void&lt;br&gt;+ TakeTurn(battle : Battle) : void" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c21">
+<mxGeometry x="0" y="30" width="241" height="40" as="geometry"/>
+</mxCell>
+<mxCell id="c23" style="html=1;rounded=0;endArrow=none;startArrow=diamondThin;startFill=1;startSize=18;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c2" target="c6">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="420" y="146" as="sourcePoint"/>
+<mxPoint x="184" y="400" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="184" y="146"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c24" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c23">
+<mxGeometry x="-1" relative="1" as="geometry">
+<mxPoint x="-20" y="-12" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c25" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c23">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="14" y="-14" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c26" value="m_field" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c23">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="-42" y="-14" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c27" style="html=1;rounded=0;endArrow=none;startArrow=diamondThin;startFill=1;startSize=18;exitX=0.2500;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c2" target="c10">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="535" y="261" as="sourcePoint"/>
+<mxPoint x="652" y="400" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="535" y="350"/>
+<mxPoint x="652" y="350"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c28" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c27">
+<mxGeometry x="-1" relative="1" as="geometry">
+<mxPoint x="-14" y="22" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c29" value="2" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c27">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="14" y="-14" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c30" value="m_squads" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c27">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="-44" y="-14" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c31" style="html=1;rounded=0;endArrow=none;startArrow=diamondThin;startFill=1;startSize=18;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c2" target="c12">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="878" y="146" as="sourcePoint"/>
+<mxPoint x="1060" y="400" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="1060" y="146"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c32" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c31">
+<mxGeometry x="-1" relative="1" as="geometry">
+<mxPoint x="20" y="-12" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c33" value="2" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c31">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="14" y="-14" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c34" value="m_players" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c31">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="-44" y="-14" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c35" style="html=1;rounded=0;endArrow=open;endSize=10;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.2536;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c12" target="c10">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="940" y="435" as="sourcePoint"/>
+<mxPoint x="824" y="435" as="targetPoint"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c36" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c35">
+<mxGeometry x="-1" relative="1" as="geometry">
+<mxPoint x="-12" y="-10" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c37" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c35">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="14" y="-10" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c38" value="m_squad" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c35">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="50" y="14" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c39" style="html=1;rounded=0;endArrow=none;startArrow=diamondThin;startFill=1;startSize=18;exitX=0.3500;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c6" target="c14">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="138" y="580" as="sourcePoint"/>
+<mxPoint x="186" y="720" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="138" y="660"/>
+<mxPoint x="186" y="660"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c40" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c39">
+<mxGeometry x="-1" relative="1" as="geometry">
+<mxPoint x="-12" y="28" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c41" value="1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c39">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="18" y="-14" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c42" value="m_cells" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c39">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="-40" y="-14" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c43" style="html=1;rounded=0;endArrow=none;startArrow=diamondThin;startFill=1;startSize=18;exitX=0.3500;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c10" target="c18">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="601" y="538" as="sourcePoint"/>
+<mxPoint x="601" y="765" as="targetPoint"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c44" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c43">
+<mxGeometry x="-1" relative="1" as="geometry">
+<mxPoint x="-12" y="28" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c45" value="4" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c43">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="14" y="-14" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c46" value="m_units" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c43">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="-40" y="-14" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c47" style="html=1;rounded=0;endArrow=open;endSize=10;exitX=1.0000;exitY=0.4041;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c14" target="c18">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="291" y="779" as="sourcePoint"/>
+<mxPoint x="511" y="779" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="401" y="779"/>
+<mxPoint x="401" y="779"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c48" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c47">
+<mxGeometry x="-1" relative="1" as="geometry">
+<mxPoint x="14" y="-10" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c49" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c47">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="-22" y="-10" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c50" value="m_unit" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c47">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="-30" y="14" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c51" style="html=1;rounded=0;endArrow=block;endFill=0;endSize=14;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c19" target="c12">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="970" y="720" as="sourcePoint"/>
+<mxPoint x="1060" y="470" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="970" y="640"/>
+<mxPoint x="1060" y="640"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c52" style="html=1;rounded=0;endArrow=block;endFill=0;endSize=14;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c21" target="c12">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="1260" y="720" as="sourcePoint"/>
+<mxPoint x="1060" y="470" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="1260" y="640"/>
+<mxPoint x="1060" y="640"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c53" value="{на клетке не более одного юнита,&lt;br&gt;живого или погибшего}&lt;br&gt;{юнит не выходит за пределы поля}" style="shape=note;html=1;size=12;align=left;verticalAlign=top;spacingLeft=6;fillColor=#FFF9DB;strokeColor=#B59F3B;fontSize=12;" vertex="1" parent="1">
+<mxGeometry x="30" y="30" width="262" height="65" as="geometry"/>
+</mxCell>
+<mxCell id="c54" style="html=1;rounded=0;endArrow=none;dashed=1;exitX=0.3000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.2552;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c53" target="c6">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="109" y="95" as="sourcePoint"/>
+<mxPoint x="109" y="400" as="targetPoint"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c55" value="{в отряде ровно 4 юнита: по одному Warrior, Archer, Mage, Healer}&lt;br&gt;{за раунд юнит: не более 1 перемещения и не более 1 атаки или способности}&lt;br&gt;{бой окончен тогда и только тогда, когда все юниты одного отряда погибли}&lt;br&gt;{нарушение правила → InvalidCombatAction, действие не тратится}" style="shape=note;html=1;size=12;align=left;verticalAlign=top;spacingLeft=6;fillColor=#FFF9DB;strokeColor=#B59F3B;fontSize=12;" vertex="1" parent="1">
+<mxGeometry x="30" y="920" width="535" height="82" as="geometry"/>
+</mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+<diagram name="Юниты" id="units">
+<mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+<mxCell id="c2" value="&lt;i&gt;BaseUnit&lt;/i&gt;" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="310" y="30" width="439" height="571" as="geometry"/>
+</mxCell>
+<mxCell id="c3" value="# m_id : IdType {readOnly}&lt;br&gt;# m_name : std::string&lt;br&gt;# m_health : int&lt;br&gt;# m_maxHealth : int&lt;br&gt;# m_x : int&lt;br&gt;# m_y : int&lt;br&gt;# m_isAlive : bool&lt;br&gt;# m_range : int {readOnly}&lt;br&gt;# m_moveRange : int {readOnly}&lt;br&gt;# m_hasMoved : bool&lt;br&gt;# m_hasActed : bool&lt;br&gt;# m_roundsDead : int = 0" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c2">
+<mxGeometry x="0" y="30" width="439" height="210" as="geometry"/>
+</mxCell>
+<mxCell id="c4" value="" style="line;html=1;strokeWidth=1;" vertex="1" parent="c2">
+<mxGeometry x="0" y="236" width="439" height="8" as="geometry"/>
+</mxCell>
+<mxCell id="c5" value="&lt;i&gt;+ Attack() : std::string {query}&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ Clone() : std::unique_ptr&amp;lt;BaseUnit&amp;gt; {query}&lt;/i&gt;&lt;br&gt;&lt;i&gt;# Power() : Damage {query}&lt;/i&gt;&lt;br&gt;+ Describe() : std::string {query}&lt;br&gt;+ Strike(target : BaseUnit) : std::string&lt;br&gt;+ TakeDamage(amount : int) : void&lt;br&gt;+ TakeDamage(amount : Damage) : void&lt;br&gt;+ Heal(amount : int) : void&lt;br&gt;+ MoveTo(newX : int, newY : int) : void&lt;br&gt;+ CanMove(x : int, y : int) : bool {query}&lt;br&gt;+ CanAct() : bool {query}&lt;br&gt;+ CanReach(target : BaseUnit) : bool {query}&lt;br&gt;+ UseAbility(index : size_t, target : BaseUnit, isAlly : bool) : std::string&lt;br&gt;+ AddEffect(effect : Effect) : void&lt;br&gt;+ IsAlive() : bool {query}&lt;br&gt;+ CanRevive() : bool {query}&lt;br&gt;+ Revive() : void&lt;br&gt;+ Skip() : void&lt;br&gt;+ StartRound() : void" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c2">
+<mxGeometry x="0" y="242" width="439" height="329" as="geometry"/>
+</mxCell>
+<mxCell id="c6" value="Damage" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="870" y="200" width="333" height="112" as="geometry"/>
+</mxCell>
+<mxCell id="c7" value="- m_amount : int" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c6">
+<mxGeometry x="0" y="30" width="333" height="23" as="geometry"/>
+</mxCell>
+<mxCell id="c8" value="" style="line;html=1;strokeWidth=1;" vertex="1" parent="c6">
+<mxGeometry x="0" y="49" width="333" height="8" as="geometry"/>
+</mxCell>
+<mxCell id="c9" value="+ Amount() : int {query}&lt;br&gt;+ operator+=(other : Damage) : Damage&lt;br&gt;+ operator&amp;lt;=&amp;gt;(other : Damage) : ordering {query}" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c6">
+<mxGeometry x="0" y="55" width="333" height="57" as="geometry"/>
+</mxCell>
+<mxCell id="c10" value="{0 ≤ m_health ≤ m_maxHealth}&lt;br&gt;{m_health = 0 ⇔ юнит погиб}&lt;br&gt;{CanRevive: погиб и m_roundsDead ≤ 3}&lt;br&gt;{CanAct: жив, не оглушён,&lt;br&gt; m_hasActed = false}" style="shape=note;html=1;size=12;align=left;verticalAlign=top;spacingLeft=6;fillColor=#FFF9DB;strokeColor=#B59F3B;fontSize=12;" vertex="1" parent="1">
+<mxGeometry x="870" y="40" width="280" height="99" as="geometry"/>
+</mxCell>
+<mxCell id="c11" style="html=1;rounded=0;endArrow=none;dashed=1;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.1042;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c10" target="c2">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="870" y="90" as="sourcePoint"/>
+<mxPoint x="749" y="90" as="targetPoint"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c12" style="html=1;rounded=0;endArrow=open;endSize=10;dashed=1;exitX=1.0000;exitY=0.3958;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c2" target="c6">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="749" y="256" as="sourcePoint"/>
+<mxPoint x="870" y="256" as="targetPoint"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c13" value="«use»" style="text;html=1;align=center;fontSize=12;" vertex="1" parent="1">
+<mxGeometry x="784" y="236" width="50" height="16" as="geometry"/>
+</mxCell>
+<mxCell id="c14" value="Warrior" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="30" y="701" width="364" height="155" as="geometry"/>
+</mxCell>
+<mxCell id="c15" value="+ Attack() : std::string {query}&lt;br&gt;+ Clone() : std::unique_ptr&amp;lt;BaseUnit&amp;gt; {query}&lt;br&gt;# Power() : Damage {query}&lt;br&gt;+ Describe() : std::string {query}&lt;br&gt;+ CombatAction() : std::string {query}&lt;br&gt;+ Support(target : BaseUnit) : void {query}&lt;br&gt;+ CompareCombatants(other : ICombatant) : int {query}" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c14">
+<mxGeometry x="0" y="30" width="364" height="125" as="geometry"/>
+</mxCell>
+<mxCell id="c16" value="Archer" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="424" y="701" width="306" height="104" as="geometry"/>
+</mxCell>
+<mxCell id="c17" value="+ Attack() : std::string {query}&lt;br&gt;+ Clone() : std::unique_ptr&amp;lt;BaseUnit&amp;gt; {query}&lt;br&gt;# Power() : Damage {query}&lt;br&gt;+ Describe() : std::string {query}" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c16">
+<mxGeometry x="0" y="30" width="306" height="74" as="geometry"/>
+</mxCell>
+<mxCell id="c18" value="Mage" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="759" y="701" width="306" height="87" as="geometry"/>
+</mxCell>
+<mxCell id="c19" value="+ Attack() : std::string {query}&lt;br&gt;+ Clone() : std::unique_ptr&amp;lt;BaseUnit&amp;gt; {query}&lt;br&gt;# Power() : Damage {query}" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c18">
+<mxGeometry x="0" y="30" width="306" height="57" as="geometry"/>
+</mxCell>
+<mxCell id="c20" value="Healer" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="1095" y="701" width="364" height="138" as="geometry"/>
+</mxCell>
+<mxCell id="c21" value="+ Attack() : std::string {query}&lt;br&gt;+ Clone() : std::unique_ptr&amp;lt;BaseUnit&amp;gt; {query}&lt;br&gt;# Power() : Damage {query}&lt;br&gt;+ CombatAction() : std::string {query}&lt;br&gt;+ Support(target : BaseUnit) : void {query}&lt;br&gt;+ CompareCombatants(other : ICombatant) : int {query}" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c20">
+<mxGeometry x="0" y="30" width="364" height="108" as="geometry"/>
+</mxCell>
+<mxCell id="c22" style="html=1;rounded=0;endArrow=block;endFill=0;endSize=14;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c14" target="c2">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="212" y="701" as="sourcePoint"/>
+<mxPoint x="529" y="601" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="212" y="641"/>
+<mxPoint x="529" y="641"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c23" style="html=1;rounded=0;endArrow=block;endFill=0;endSize=14;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c16" target="c2">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="577" y="701" as="sourcePoint"/>
+<mxPoint x="529" y="601" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="577" y="641"/>
+<mxPoint x="529" y="641"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c24" style="html=1;rounded=0;endArrow=block;endFill=0;endSize=14;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c18" target="c2">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="912" y="701" as="sourcePoint"/>
+<mxPoint x="529" y="601" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="912" y="641"/>
+<mxPoint x="529" y="641"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c25" style="html=1;rounded=0;endArrow=block;endFill=0;endSize=14;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c20" target="c2">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="1277" y="701" as="sourcePoint"/>
+<mxPoint x="529" y="601" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="1277" y="641"/>
+<mxPoint x="529" y="641"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c26" value='&lt;span style="font-weight:normal"&gt;«interface»&lt;/span&gt;&lt;br&gt;ICombatant' style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=44;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="562" y="936" width="364" height="103" as="geometry"/>
+</mxCell>
+<mxCell id="c27" value="&lt;i&gt;+ CombatAction() : std::string {query}&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ Support(target : BaseUnit) : void {query}&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ CompareCombatants(other : ICombatant) : int {query}&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c26">
+<mxGeometry x="0" y="46" width="364" height="57" as="geometry"/>
+</mxCell>
+<mxCell id="c28" style="html=1;rounded=0;endArrow=block;endFill=0;endSize=14;dashed=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c14" target="c26">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="212" y="856" as="sourcePoint"/>
+<mxPoint x="562" y="988" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="212" y="988"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c29" style="html=1;rounded=0;endArrow=block;endFill=0;endSize=14;dashed=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c20" target="c26">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="1277" y="839" as="sourcePoint"/>
+<mxPoint x="926" y="988" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="1277" y="988"/>
+</Array>
+</mxGeometry>
+</mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+<diagram name="Способности" id="abilities">
+<mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+<mxCell id="c2" value="&lt;i&gt;BaseUnit&lt;/i&gt;" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="568" y="30" width="180" height="28" as="geometry"/>
+</mxCell>
+<mxCell id="c3" value="Ability" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="451" y="140" width="414" height="146" as="geometry"/>
+</mxCell>
+<mxCell id="c4" value="- m_name : std::string {readOnly}&lt;br&gt;- m_cooldown : int {readOnly}&lt;br&gt;- m_remaining : int = 0" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c3">
+<mxGeometry x="0" y="30" width="414" height="57" as="geometry"/>
+</mxCell>
+<mxCell id="c5" value="" style="line;html=1;strokeWidth=1;" vertex="1" parent="c3">
+<mxGeometry x="0" y="83" width="414" height="8" as="geometry"/>
+</mxCell>
+<mxCell id="c6" value="+ IsReady() : bool {query}&lt;br&gt;+ Use(user : BaseUnit, target : BaseUnit, isAlly : bool) : std::string&lt;br&gt;+ Tick() : void" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c3">
+<mxGeometry x="0" y="89" width="414" height="57" as="geometry"/>
+</mxCell>
+<mxCell id="c7" value='&lt;span style="font-weight:normal"&gt;«interface»&lt;/span&gt;&lt;br&gt;IAbilityStrategy' style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=44;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="457" y="366" width="403" height="86" as="geometry"/>
+</mxCell>
+<mxCell id="c8" value="&lt;i&gt;+ Apply(user : BaseUnit, target : BaseUnit) : std::string {query}&lt;/i&gt;&lt;br&gt;&lt;i&gt;+ CanTarget(target : BaseUnit, isAlly : bool) : bool {query}&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c7">
+<mxGeometry x="0" y="46" width="403" height="40" as="geometry"/>
+</mxCell>
+<mxCell id="c9" value="PoisonStrategy" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="30" y="542" width="403" height="70" as="geometry"/>
+</mxCell>
+<mxCell id="c10" value="+ Apply(user : BaseUnit, target : BaseUnit) : std::string {query}&lt;br&gt;+ CanTarget(target : BaseUnit, isAlly : bool) : bool {query}" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c9">
+<mxGeometry x="0" y="30" width="403" height="40" as="geometry"/>
+</mxCell>
+<mxCell id="c11" value="RegenerationStrategy" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="457" y="542" width="403" height="70" as="geometry"/>
+</mxCell>
+<mxCell id="c12" value="+ Apply(user : BaseUnit, target : BaseUnit) : std::string {query}&lt;br&gt;+ CanTarget(target : BaseUnit, isAlly : bool) : bool {query}" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c11">
+<mxGeometry x="0" y="30" width="403" height="40" as="geometry"/>
+</mxCell>
+<mxCell id="c13" value="StunStrategy" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="883" y="542" width="403" height="70" as="geometry"/>
+</mxCell>
+<mxCell id="c14" value="+ Apply(user : BaseUnit, target : BaseUnit) : std::string {query}&lt;br&gt;+ CanTarget(target : BaseUnit, isAlly : bool) : bool {query}" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c13">
+<mxGeometry x="0" y="30" width="403" height="40" as="geometry"/>
+</mxCell>
+<mxCell id="c15" value="ShieldStrategy" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="243" y="662" width="403" height="70" as="geometry"/>
+</mxCell>
+<mxCell id="c16" value="+ Apply(user : BaseUnit, target : BaseUnit) : std::string {query}&lt;br&gt;+ CanTarget(target : BaseUnit, isAlly : bool) : bool {query}" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c15">
+<mxGeometry x="0" y="30" width="403" height="40" as="geometry"/>
+</mxCell>
+<mxCell id="c17" value="ResurrectStrategy" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="670" y="662" width="403" height="70" as="geometry"/>
+</mxCell>
+<mxCell id="c18" value="+ Apply(user : BaseUnit, target : BaseUnit) : std::string {query}&lt;br&gt;+ CanTarget(target : BaseUnit, isAlly : bool) : bool {query}" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c17">
+<mxGeometry x="0" y="30" width="403" height="40" as="geometry"/>
+</mxCell>
+<mxCell id="c19" style="html=1;rounded=0;endArrow=none;startArrow=diamondThin;startFill=1;startSize=18;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c2" target="c3">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="658" y="58" as="sourcePoint"/>
+<mxPoint x="658" y="140" as="targetPoint"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c20" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c19">
+<mxGeometry x="-1" relative="1" as="geometry">
+<mxPoint x="-14" y="26" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c21" value="1..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c19">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="20" y="-14" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c22" value="m_abilities" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c19">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="-52" y="-14" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c23" style="html=1;rounded=0;endArrow=none;startArrow=diamondThin;startFill=1;startSize=18;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c3" target="c7">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="658" y="286" as="sourcePoint"/>
+<mxPoint x="658" y="366" as="targetPoint"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c24" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c23">
+<mxGeometry x="-1" relative="1" as="geometry">
+<mxPoint x="-14" y="26" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c25" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c23">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="14" y="-14" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c26" value="m_strategy" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c23">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="-48" y="-14" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c27" style="html=1;rounded=0;endArrow=none;startArrow=block;startFill=0;startSize=14;dashed=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c7" target="c9">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="658" y="452" as="sourcePoint"/>
+<mxPoint x="231" y="542" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="658" y="502"/>
+<mxPoint x="231" y="502"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c28" style="html=1;rounded=0;endArrow=none;startArrow=block;startFill=0;startSize=14;dashed=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c7" target="c11">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="658" y="452" as="sourcePoint"/>
+<mxPoint x="658" y="542" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="658" y="502"/>
+<mxPoint x="658" y="502"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c29" style="html=1;rounded=0;endArrow=none;startArrow=block;startFill=0;startSize=14;dashed=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c7" target="c13">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="658" y="452" as="sourcePoint"/>
+<mxPoint x="1085" y="542" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="658" y="502"/>
+<mxPoint x="1085" y="502"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c30" style="html=1;rounded=0;endArrow=none;startArrow=block;startFill=0;startSize=14;dashed=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c7" target="c15">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="658" y="452" as="sourcePoint"/>
+<mxPoint x="445" y="662" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="658" y="502"/>
+<mxPoint x="445" y="502"/>
+<mxPoint x="445" y="637"/>
+<mxPoint x="445" y="637"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c31" style="html=1;rounded=0;endArrow=none;startArrow=block;startFill=0;startSize=14;dashed=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c7" target="c17">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="658" y="452" as="sourcePoint"/>
+<mxPoint x="871" y="662" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="658" y="502"/>
+<mxPoint x="871" y="502"/>
+<mxPoint x="871" y="637"/>
+<mxPoint x="871" y="637"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c32" value="{Use разрешён только при&lt;br&gt;m_remaining = 0}&lt;br&gt;{лечить можно только живого союзника}&lt;br&gt;{воскресить — только погибшего союзника}&lt;br&gt;{атакующая способность — только по врагу}" style="shape=note;html=1;size=12;align=left;verticalAlign=top;spacingLeft=6;fillColor=#FFF9DB;strokeColor=#B59F3B;fontSize=12;" vertex="1" parent="1">
+<mxGeometry x="905" y="150" width="318" height="99" as="geometry"/>
+</mxCell>
+<mxCell id="c33" style="html=1;rounded=0;endArrow=none;dashed=1;exitX=0.0000;exitY=0.3000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.2719;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c32" target="c3">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="905" y="180" as="sourcePoint"/>
+<mxPoint x="865" y="180" as="targetPoint"/>
+</mxGeometry>
+</mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+<diagram name="Эффекты" id="effects">
+<mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1169" pageHeight="827">
+<root>
+<mxCell id="0"/>
+<mxCell id="1" parent="0"/>
+<mxCell id="c2" value="&lt;i&gt;BaseUnit&lt;/i&gt;" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="496" y="30" width="180" height="28" as="geometry"/>
+</mxCell>
+<mxCell id="c3" value="&lt;i&gt;Effect&lt;/i&gt;" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="431" y="150" width="311" height="163" as="geometry"/>
+</mxCell>
+<mxCell id="c4" value="# m_duration : int" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c3">
+<mxGeometry x="0" y="30" width="311" height="23" as="geometry"/>
+</mxCell>
+<mxCell id="c5" value="" style="line;html=1;strokeWidth=1;" vertex="1" parent="c3">
+<mxGeometry x="0" y="49" width="311" height="8" as="geometry"/>
+</mxCell>
+<mxCell id="c6" value="&lt;i&gt;+ Name() : std::string {query}&lt;/i&gt;&lt;br&gt;+ OnRoundStart(unit : BaseUnit) : void&lt;br&gt;+ BlocksAction() : bool {query}&lt;br&gt;+ Absorb(damage : Damage) : Damage {query}&lt;br&gt;+ Tick() : void&lt;br&gt;+ IsExpired() : bool {query}" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c3">
+<mxGeometry x="0" y="55" width="311" height="108" as="geometry"/>
+</mxCell>
+<mxCell id="c7" value="Poison" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="30" y="413" width="251" height="95" as="geometry"/>
+</mxCell>
+<mxCell id="c8" value="- m_damage : int = 10" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c7">
+<mxGeometry x="0" y="30" width="251" height="23" as="geometry"/>
+</mxCell>
+<mxCell id="c9" value="" style="line;html=1;strokeWidth=1;" vertex="1" parent="c7">
+<mxGeometry x="0" y="49" width="251" height="8" as="geometry"/>
+</mxCell>
+<mxCell id="c10" value="+ Name() : std::string {query}&lt;br&gt;+ OnRoundStart(unit : BaseUnit) : void" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c7">
+<mxGeometry x="0" y="55" width="251" height="40" as="geometry"/>
+</mxCell>
+<mxCell id="c11" value="Stun" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="311" y="413" width="209" height="70" as="geometry"/>
+</mxCell>
+<mxCell id="c12" value="+ Name() : std::string {query}&lt;br&gt;+ BlocksAction() : bool {query}" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c11">
+<mxGeometry x="0" y="30" width="209" height="40" as="geometry"/>
+</mxCell>
+<mxCell id="c13" value="Shield" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="550" y="413" width="311" height="95" as="geometry"/>
+</mxCell>
+<mxCell id="c14" value="- m_reduction : int" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c13">
+<mxGeometry x="0" y="30" width="311" height="23" as="geometry"/>
+</mxCell>
+<mxCell id="c15" value="" style="line;html=1;strokeWidth=1;" vertex="1" parent="c13">
+<mxGeometry x="0" y="49" width="311" height="8" as="geometry"/>
+</mxCell>
+<mxCell id="c16" value="+ Name() : std::string {query}&lt;br&gt;+ Absorb(damage : Damage) : Damage {query}" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c13">
+<mxGeometry x="0" y="55" width="311" height="40" as="geometry"/>
+</mxCell>
+<mxCell id="c17" value="Regeneration" style="swimlane;html=1;fontStyle=1;align=center;verticalAlign=middle;startSize=28;horizontal=1;container=1;collapsible=0;swimlaneLine=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;fontSize=13;" vertex="1" parent="1">
+<mxGeometry x="891" y="413" width="251" height="95" as="geometry"/>
+</mxCell>
+<mxCell id="c18" value="- m_heal : int" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c17">
+<mxGeometry x="0" y="30" width="251" height="23" as="geometry"/>
+</mxCell>
+<mxCell id="c19" value="" style="line;html=1;strokeWidth=1;" vertex="1" parent="c17">
+<mxGeometry x="0" y="49" width="251" height="8" as="geometry"/>
+</mxCell>
+<mxCell id="c20" value="+ Name() : std::string {query}&lt;br&gt;+ OnRoundStart(unit : BaseUnit) : void" style="text;html=1;align=left;verticalAlign=top;spacingLeft=4;spacingTop=0;fontSize=12;whiteSpace=nowrap;overflow=hidden;" vertex="1" parent="c17">
+<mxGeometry x="0" y="55" width="251" height="40" as="geometry"/>
+</mxCell>
+<mxCell id="c21" style="html=1;rounded=0;endArrow=none;startArrow=diamondThin;startFill=1;startSize=18;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c2" target="c3">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="586" y="58" as="sourcePoint"/>
+<mxPoint x="586" y="150" as="targetPoint"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c22" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c21">
+<mxGeometry x="-1" relative="1" as="geometry">
+<mxPoint x="-14" y="26" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c23" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c21">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="20" y="-14" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c24" value="m_effects" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=12;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="c21">
+<mxGeometry x="1" relative="1" as="geometry">
+<mxPoint x="-48" y="-14" as="offset"/>
+</mxGeometry>
+</mxCell>
+<mxCell id="c25" style="html=1;rounded=0;endArrow=block;endFill=0;endSize=14;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c7" target="c3">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="156" y="413" as="sourcePoint"/>
+<mxPoint x="586" y="313" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="156" y="363"/>
+<mxPoint x="586" y="363"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c26" style="html=1;rounded=0;endArrow=block;endFill=0;endSize=14;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c11" target="c3">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="416" y="413" as="sourcePoint"/>
+<mxPoint x="586" y="313" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="416" y="363"/>
+<mxPoint x="586" y="363"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c27" style="html=1;rounded=0;endArrow=block;endFill=0;endSize=14;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c13" target="c3">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="705" y="413" as="sourcePoint"/>
+<mxPoint x="586" y="313" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="705" y="363"/>
+<mxPoint x="586" y="363"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c28" style="html=1;rounded=0;endArrow=block;endFill=0;endSize=14;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c17" target="c3">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="1016" y="413" as="sourcePoint"/>
+<mxPoint x="586" y="313" as="targetPoint"/>
+<Array as="points">
+<mxPoint x="1016" y="363"/>
+<mxPoint x="586" y="363"/>
+</Array>
+</mxGeometry>
+</mxCell>
+<mxCell id="c29" value="{m_duration ≥ 0; при 0 эффект снимается}&lt;br&gt;{эффект действует в начале&lt;br&gt;каждого раунда}" style="shape=note;html=1;size=12;align=left;verticalAlign=top;spacingLeft=6;fillColor=#FFF9DB;strokeColor=#B59F3B;fontSize=12;" vertex="1" parent="1">
+<mxGeometry x="781" y="170" width="301" height="65" as="geometry"/>
+</mxCell>
+<mxCell id="c30" style="html=1;rounded=0;endArrow=none;dashed=1;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.3221;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c29" target="c3">
+<mxGeometry relative="1" as="geometry">
+<mxPoint x="781" y="202" as="sourcePoint"/>
+<mxPoint x="741" y="202" as="targetPoint"/>
+</mxGeometry>
+</mxCell>
+</root>
+</mxGraphModel>
+</diagram>
+</mxfile>
