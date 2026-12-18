@@ -1,7 +1,7 @@
 #include "battle/archer.hpp"
 #include "battle/combat_action.hpp"
 #include "battle/damage.hpp"
-#include "battle/fine_calculator.hpp"
+#include "battle/reward_calculator.hpp"
 #include "battle/healer.hpp"
 #include "battle/mage.hpp"
 #include "battle/unit_collection.hpp"
@@ -145,10 +145,10 @@ int main()
               << ", by reference: " << std::ranges::count_if(units, byReference)
               << '\n';
 
-    FineCalculator fines{ [](int days) { return days * 10; } };
-    std::cout << "Standard fine: " << fines.Calculate(4) << '\n';
-    fines.SetPolicy([](int days) { return std::min(days * 5, 50); });
-    std::cout << "Reduced fine: " << fines.Calculate(12) << '\n';
+    RewardCalculator rewards{ [](int defeatedEnemies) { return defeatedEnemies * 10; } };
+    std::cout << "Standard reward: " << rewards.Calculate(4) << " gold\n";
+    rewards.SetPolicy([](int defeatedEnemies) { return defeatedEnemies * 15; });
+    std::cout << "Elite reward: " << rewards.Calculate(4) << " gold\n";
 
     const auto printAll = [](const auto& container)
     {
