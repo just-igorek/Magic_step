@@ -2,6 +2,7 @@
 #include "unit.hpp"
 #include <cstdint>
 #include <memory>
+#include <ostream>
 
 namespace battle
 {
@@ -19,6 +20,6 @@ public:
     std::shared_ptr<BaseUnit> GetUnit() const { return m_unit.lock(); }
     std::int32_t GetX() const { return m_x; }
     std::int32_t GetY() const { return m_y; }
-    void Print() const;
+    void Print(std::ostream& out) const;
 };
 }
