@@ -16,3 +16,7 @@ target_include_directories(battle_lib PUBLIC include)
 add_executable(battle main.cpp)
 target_link_libraries(battle PRIVATE battle_lib)
 
+enable_testing()
+add_executable(rules_tests tests/rules_tests.cpp)
+target_link_libraries(rules_tests PRIVATE battle_lib)
+add_test(NAME rules COMMAND rules_tests)
