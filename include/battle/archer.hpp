@@ -3,16 +3,18 @@
 
 namespace battle
 {
-class Archer : public BaseUnit
+class Archer final : public BaseUnit
 {
 public:
-    Archer();
-    Archer(IdType id, std::string_view name, std::int32_t maxHealth,
-           std::int32_t x, std::int32_t y);
-    Archer(const Archer& other);
+    Archer(IdType id, std::string_view name, std::int32_t maxHealth = 75,
+           std::int32_t x = 0, std::int32_t y = 0);
     std::string Attack() const override;
-    std::string Describe() const override; // Без вызова базового метода.
     std::string GetClassName() const override { return "Archer"; }
+    std::string GetTitle() const override { return "Лучник"; }
+    char Symbol() const override { return 'A'; }
     std::unique_ptr<BaseUnit> Clone() const override;
+
+protected:
+    Damage Power() const override { return Damage(20); }
 };
 }

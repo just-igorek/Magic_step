@@ -1,6 +1,6 @@
 #include "battle/battlefield.hpp"
-#include <iostream>
 #include <stdexcept>
+
 namespace battle
 {
 Battlefield::Battlefield(std::int32_t width, std::int32_t height)
@@ -14,24 +14,50 @@ Battlefield::Battlefield(std::int32_t width, std::int32_t height)
         for (int x = 0; x < width; ++x) m_cells[y][x] = std::make_unique<Cell>(x, y);
     }
 }
+
 bool Battlefield::IsValidPosition(std::int32_t x, std::int32_t y) const
 { return x >= 0 && x < m_width && y >= 0 && y < m_height; }
+
+bool Battlefield::IsFree(std::int32_t x, std::int32_t y) const
+{ return IsValidPosition(x, y) && m_cells[y][x]->IsEmpty(); }
+
+// Ставит юнита на клетку и сообщает ему координаты.
 bool Battlefield::PlaceUnit(const std::shared_ptr<BaseUnit>& unit, std::int32_t x, std::int32_t y)
-{ return unit && IsValidPosition(x, y) && m_cells[y][x]->SetUnit(unit); }
+{
+    if (!unit || !IsValidPosition(x, y) || !m_cells[y][x]->SetUnit(unit)) return false;
+    unit->MoveTo(x, y);
+    return true;
+}
+
+bool Battlefield::MoveUnit(BaseUnit& unit, std::int32_t x, std::int32_t y)
+{
+    if (!IsFree(x, y) || !IsValidPosition(unit.GetX(), unit.GetY())) return false;
+    Cell& from = *m_cells[unit.GetY()][unit.GetX()];
+    const auto owner = from.GetUnit();
+    if (owner.get() != &unit) return false;
+    from.RemoveUnit();
+    return PlaceUnit(owner, x, y);
+}
+
 void Battlefield::RemoveUnit(std::int32_t x, std::int32_t y)
 { if (IsValidPosition(x, y)) m_cells[y][x]->RemoveUnit(); }
+
 Cell& Battlefield::GetCell(std::int32_t x, std::int32_t y) const
 {
     if (!IsValidPosition(x, y)) throw std::out_of_range("Position is outside battlefield");
     return *m_cells[y][x];
 }
-void Battlefield::Print() const
+
+void Battlefield::Print(std::ostream& out) const
 {
-    std::cout << "Field " << m_width << "x" << m_height << '\n';
+    out << "   ";
+    for (int x = 0; x < m_width; ++x) out << ' ' << static_cast<char>('A' + x) << ' ';
+    out << '\n';
     for (int y = 0; y < m_height; ++y)
     {
-        for (int x = 0; x < m_width; ++x) { m_cells[y][x]->Print(); std::cout << ' '; }
-        std::cout << '\n';
+        out << (y + 1 < 10 ? " " : "") << y + 1 << ' ';
+        for (int x = 0; x < m_width; ++x) m_cells[y][x]->Print(out);
+        out << '\n';
     }
 }
 }
