@@ -1,4 +1,4 @@
-namespace Battle;
+namespace MagicStep;
 
 /// Ячейка хранит ссылку на базовый тип, но не создаёт юнита.
 internal sealed class Cell

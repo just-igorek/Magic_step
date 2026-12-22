@@ -1,4 +1,4 @@
-namespace Battle;
+namespace MagicStep;
 
 /// Абстрактная боевая единица.
 public abstract partial class BaseUnit

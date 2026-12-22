@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Battle;
+namespace MagicStep;
 
 public class Battlefield
 {

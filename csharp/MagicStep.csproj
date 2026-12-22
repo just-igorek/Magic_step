@@ -6,7 +6,7 @@
     <RollForward>Major</RollForward>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <RootNamespace>Battle</RootNamespace>
+    <RootNamespace>MagicStep</RootNamespace>
   </PropertyGroup>
 
 </Project>
