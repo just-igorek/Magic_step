@@ -1,4 +1,4 @@
-namespace Battle;
+namespace MagicStep;
 
 /// <summary>Тип-значение, представляющий величину урона.</summary>
 public readonly struct Damage : IEquatable<Damage>, IComparable<Damage>

@@ -1,12 +1,15 @@
-namespace Battle;
+namespace MagicStep;
 
 public sealed class RegenerationStrategy : IAbilityStrategy
 {
     public string Apply(BaseUnit user, BaseUnit target)
     {
-        if (!user.IsAlive || !target.IsAlive)
-            throw new InvalidCombatActionException("Regeneration requires living units");
         target.Heal(10);
-        return $"{user.Name} restores {target.Name}";
+        target.AddEffect(new Regeneration());
+        return $"{user.Name} лечит: {target.Name}";
     }
+
+    public bool CanTarget(BaseUnit target, bool isAlly) => isAlly && target.IsAlive;
+    public bool IsUseful(BaseUnit target)
+        => target.Health < target.MaxHealth && !target.HasEffect("Регенерация");
 }

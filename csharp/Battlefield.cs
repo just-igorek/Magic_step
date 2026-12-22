@@ -1,8 +1,8 @@
 using System.Text;
 
-namespace Battle;
+namespace MagicStep;
 
-public class Battlefield
+public sealed class Battlefield
 {
     private readonly Cell[,] _cells;
 
@@ -20,25 +20,37 @@ public class Battlefield
     public int Width { get; }
     public int Height { get; }
     public bool IsValidPosition(int x, int y) => x >= 0 && x < Width && y >= 0 && y < Height;
+    public bool IsFree(int x, int y) => IsValidPosition(x, y) && _cells[y, x].IsEmpty;
+    public BaseUnit? GetUnitAt(int x, int y) => IsValidPosition(x, y) ? _cells[y, x].Occupant : null;
 
-    public bool PlaceUnit(BaseUnit unit, int x, int y) =>
-        unit is not null && IsValidPosition(x, y) && _cells[y, x].SetUnit(unit);
+    /// <summary>Ставит юнита на клетку и сообщает ему координаты.</summary>
+    public bool PlaceUnit(BaseUnit unit, int x, int y)
+    {
+        if (!IsValidPosition(x, y) || !_cells[y, x].SetUnit(unit)) return false;
+        unit.MoveTo(x, y);
+        return true;
+    }
+
+    public bool MoveUnit(BaseUnit unit, int x, int y)
+    {
+        if (!IsFree(x, y) || GetUnitAt(unit.X, unit.Y) != unit) return false;
+        RemoveUnit(unit.X, unit.Y);
+        return PlaceUnit(unit, x, y);
+    }
 
     public void RemoveUnit(int x, int y)
     {
         if (IsValidPosition(x, y)) _cells[y, x].RemoveUnit();
     }
 
-    public BaseUnit? GetUnitAt(int x, int y) =>
-        IsValidPosition(x, y) ? _cells[y, x].Occupant : null;
-
     public override string ToString()
     {
-        var builder = new StringBuilder($"Field {Width}x{Height}:");
+        var builder = new StringBuilder("   ");
+        for (int x = 0; x < Width; x++) builder.Append(' ').Append((char)('A' + x)).Append(' ');
         for (int y = 0; y < Height; y++)
         {
-            builder.AppendLine();
-            for (int x = 0; x < Width; x++) builder.Append(_cells[y, x]).Append(' ');
+            builder.AppendLine().Append($"{y + 1,2} ");
+            for (int x = 0; x < Width; x++) builder.Append(_cells[y, x]);
         }
         return builder.ToString();
     }

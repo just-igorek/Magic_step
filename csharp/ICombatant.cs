@@ -1,4 +1,4 @@
-namespace Battle;
+namespace MagicStep;
 
 public interface ICombatant : IComparable<ICombatant>
 {
