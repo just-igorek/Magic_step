@@ -1,6 +1,4 @@
 namespace MagicStep;
 
-public sealed class InvalidCombatActionException : Exception
-{
-    public InvalidCombatActionException(string message) : base(message) { }
-}
+/// <summary>Нарушение правила боя: действие отклоняется и не тратится.</summary>
+public sealed class InvalidCombatActionException(string message) : Exception(message);

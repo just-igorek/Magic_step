@@ -1,31 +1,29 @@
 namespace MagicStep;
 
-public class Healer : BaseUnit, ICombatant
+public sealed class Healer : BaseUnit, ICombatant
 {
-    public Healer(uint id, string name, int hp, int x, int y)
-        : base(id, name, hp, x, y, "support", "restores allies' health") { }
-
-    private Healer(Healer other)
-        : base(other.Id, other.Name, other.MaxHealth, other.X, other.Y,
-               other.Profile.Specialization, other.Profile.Description)
+    public Healer(uint id, string name, int hp = 85, int x = 0, int y = 0)
+        : base(id, name, hp, x, y, 2, 3, "поддержка", "лечит и воскрешает союзников")
     {
-        CurrentHealth = other.Health;
-        if (!other.IsAlive) TakeDamage(MaxHealth);
+        // Порядок важен: ИИ перебирает способности сверху вниз.
+        AddAbility("Воскрешение", 4, new ResurrectStrategy());
+        AddAbility("Регенерация", 3, new RegenerationStrategy());
     }
 
     public override string ClassName => "Healer";
-    public override string Attack() => $"{Name} uses a staff strike";
-    public override BaseUnit Clone() => new Healer(this);
+    public override string Title => "Медик";
+    public override char Symbol => 'H';
+    public override Damage Power => new(15);
+    public override string Attack() => $"{Name} бьёт посохом";
     public string CombatAction() => Attack();
 
     public void Support(BaseUnit target)
     {
         if (!IsAlive || !target.IsAlive)
-            throw new InvalidCombatActionException("Healing requires living units");
+            throw new InvalidCombatActionException("лечить можно только живых");
         target.Heal(15);
     }
 
     public int CompareTo(ICombatant? other)
-        => other is null ? 1 : string.Compare(CombatAction(), other.CombatAction(),
-                                               StringComparison.Ordinal);
+        => other is null ? 1 : string.CompareOrdinal(CombatAction(), other.CombatAction());
 }

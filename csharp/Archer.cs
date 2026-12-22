@@ -1,26 +1,14 @@
 namespace MagicStep;
 
-public class Archer : BaseUnit
+public sealed class Archer : BaseUnit
 {
-    public Archer(uint id, string name, int hp, int x, int y)
-        : base(id, name, hp, x, y, "ranged", "attacks from a distance")
-    {
-        Console.WriteLine("[Archer] constructor");
-    }
-
-    private Archer(Archer other)
-        : base(other.Id, other.Name, other.MaxHealth, other.X, other.Y,
-               other.Profile.Specialization, other.Profile.Description)
-    {
-        CurrentHealth = other.Health;
-        if (!other.IsAlive) TakeDamage(MaxHealth);
-    }
+    public Archer(uint id, string name, int hp = 75, int x = 0, int y = 0)
+        : base(id, name, hp, x, y, 4, 2, "дальний бой", "атакует с большого расстояния")
+        => AddAbility("Оглушающая стрела", 3, new StunStrategy());
 
     public override string ClassName => "Archer";
-    public override string Attack() => $"{Name} shoots an arrow";
-
-    // Переопределение без вызова base.Describe().
-    public override string Describe() => $"Archer '{Name}' HP={Health}/{MaxHealth}";
-
-    public override BaseUnit Clone() => new Archer(this);
+    public override string Title => "Лучник";
+    public override char Symbol => 'A';
+    public override Damage Power => new(20);
+    public override string Attack() => $"{Name} стреляет из лука";
 }
